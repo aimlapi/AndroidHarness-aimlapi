@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"Libreng web search API para sa mga AI app."</string>
     <string name="ws_desc_jina">"Naghahanap at nagbabasa ng pahina sa isang tawag. 10 milyong libreng token sa bawat bagong key."</string>
     <string name="ws_desc_firecrawl">"Paghahanap mula sa Firecrawl scraping platform. May libreng starter credit."</string>
+    <string name="ws_desc_aimlapi">"Web search mula sa AI/ML API toolbox, gamit ang parehong key ng AI/ML API models. Bayad bawat search."</string>
 </resources>

@@ -51,6 +51,12 @@ object SearchKeyCheck {
             .header("Authorization", "Bearer $key")
             .post("""{"query":"android","max_results":1}""".toRequestBody("application/json".toMediaType()))
             .build()
+        // Listing past runs is free; a test search would bill the key.
+        "aimlapi" -> Request.Builder()
+            .url("https://tools.aimlapi.com/v1/tools/runs")
+            .header("Authorization", "Bearer $key")
+            .header("Accept", "application/json")
+            .build()
         else -> backend(provider, key)?.request(key, "android", 1, SearchOptions())
     }
 

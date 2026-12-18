@@ -61,4 +61,5 @@
     <string name="ws_desc_langsearch">"Бесплатный API веб-поиска для ИИ-приложений."</string>
     <string name="ws_desc_jina">"Ищет и читает страницы за один вызов. 10 млн бесплатных токенов на каждый новый ключ."</string>
     <string name="ws_desc_firecrawl">"Поиск от платформы сбора данных Firecrawl. Бесплатный стартовый кредит."</string>
+    <string name="ws_desc_aimlapi">"Веб-поиск из набора инструментов AI/ML API, с тем же ключом, что и модели AI/ML API. Оплата за каждый поиск."</string>
 </resources>

@@ -49,4 +49,5 @@
     <string name="ws_desc_langsearch">"API pencarian web gratis untuk aplikasi AI."</string>
     <string name="ws_desc_jina">"Mencari dan membaca halaman dalam satu panggilan. 10 juta token gratis per kunci baru."</string>
     <string name="ws_desc_firecrawl">"Pencarian dari platform pengikisan Firecrawl. Kredit awal gratis."</string>
+    <string name="ws_desc_aimlapi">"Pencarian web dari toolbox AI/ML API, dengan kunci yang sama seperti model AI/ML API. Berbayar per pencarian."</string>
 </resources>

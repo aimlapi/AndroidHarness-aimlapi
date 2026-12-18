@@ -49,4 +49,5 @@
     <string name="ws_desc_langsearch">"為 AI 應用打造的免費網路搜尋 API。"</string>
     <string name="ws_desc_jina">"一次呼叫完成搜尋與閱讀網頁。每個新金鑰贈送 1,000 萬免費 token。"</string>
     <string name="ws_desc_firecrawl">"來自 Firecrawl 擷取平台的搜尋。贈送免費入門額度。"</string>
+    <string name="ws_desc_aimlapi">"來自 AI/ML API 工具箱的網頁搜尋，與 AI/ML API 模型使用同一把金鑰。按次計費。"</string>
 </resources>

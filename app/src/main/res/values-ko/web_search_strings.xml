@@ -49,4 +49,5 @@
     <string name="ws_desc_langsearch">"AI 앱을 위한 무료 웹 검색 API입니다."</string>
     <string name="ws_desc_jina">"한 번의 호출로 검색과 페이지 읽기를 합니다. 새 키마다 1,000만 토큰 무료."</string>
     <string name="ws_desc_firecrawl">"Firecrawl 스크래핑 플랫폼의 검색입니다. 무료 시작 크레딧 제공."</string>
+    <string name="ws_desc_aimlapi">"AI/ML API 도구 상자의 웹 검색으로, AI/ML API 모델과 같은 키를 씁니다. 검색당 과금."</string>
 </resources>

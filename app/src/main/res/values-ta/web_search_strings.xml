@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"AI பயன்பாடுகளுக்கான இலவச இணையத் தேடல் API."</string>
     <string name="ws_desc_jina">"ஒரே அழைப்பில் தேடி பக்கங்களைப் படிக்கிறது. ஒவ்வொரு புதிய சாவிக்கும் 10 மில்லியன் இலவச டோக்கன்கள்."</string>
     <string name="ws_desc_firecrawl">"Firecrawl ஸ்க்ரேப்பிங் தளத்திலிருந்து தேடல். இலவச தொடக்க கிரெடிட்."</string>
+    <string name="ws_desc_aimlapi">"AI/ML API கருவிப்பெட்டியிலிருந்து இணையத் தேடல், AI/ML API மாடல்களின் அதே விசையுடன். ஒவ்வொரு தேடலுக்கும் கட்டணம்."</string>
 </resources>

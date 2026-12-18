@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"Kostenlose Websuche-API für KI-Apps."</string>
     <string name="ws_desc_jina">"Sucht und liest Seiten in einem Aufruf. 10 Mio. Gratis-Token pro neuem Schlüssel."</string>
     <string name="ws_desc_firecrawl">"Suche von der Firecrawl-Scraping-Plattform. Kostenloses Startguthaben."</string>
+    <string name="ws_desc_aimlapi">"Websuche aus der AI/ML API Toolbox, mit demselben Schlüssel wie die AI/ML API-Modelle. Kosten pro Suche."</string>
 </resources>

@@ -49,4 +49,5 @@
     <string name="ws_desc_langsearch">"API ค้นหาเว็บฟรีสำหรับแอป AI"</string>
     <string name="ws_desc_jina">"ค้นหาและอ่านหน้าในครั้งเดียว ให้โทเค็นฟรี 10 ล้านต่อคีย์ใหม่"</string>
     <string name="ws_desc_firecrawl">"การค้นหาจากแพลตฟอร์มดึงข้อมูล Firecrawl มีเครดิตเริ่มต้นฟรี"</string>
+    <string name="ws_desc_aimlapi">"ค้นหาเว็บจากกล่องเครื่องมือ AI/ML API ใช้คีย์เดียวกับโมเดล AI/ML API คิดเงินต่อการค้นหา"</string>
 </resources>

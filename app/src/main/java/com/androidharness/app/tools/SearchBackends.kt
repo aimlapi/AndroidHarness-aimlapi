@@ -116,6 +116,7 @@ internal fun searchBackendFor(config: SearchApiConfig?): SearchBackend? =
                 "langsearch" -> LangSearchApiBackend(keys)
                 "jina" -> JinaApiBackend(keys)
                 "firecrawl" -> FirecrawlApiBackend(keys)
+                "aimlapi" -> AimlApiSearchBackend(keys)
                 else -> null
             }
         }

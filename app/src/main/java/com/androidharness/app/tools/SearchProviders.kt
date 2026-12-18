@@ -48,6 +48,8 @@ object SearchProviders {
             "Google results with dates; small monthly quota, so save it for queries that need Google"),
         Info("firecrawl", "Firecrawl", Kind.AI, "https://www.firecrawl.dev/app/api-keys",
             "web search from a scraping platform; limited credits, use when others come up short"),
+        Info("aimlapi", "AI/ML API", Kind.AI, "https://aimlapi.com/app/keys",
+            "hosted web search from the AI/ML API toolbox, paid per run; the same key as the AI/ML API model provider"),
         Info("marginalia", "Marginalia", Kind.FREE, "https://about.marginalia-search.com/article/api/",
             "independent index of small, non-commercial and personal sites; blogs, essays and niche topics",
             sharedKey = "public"),

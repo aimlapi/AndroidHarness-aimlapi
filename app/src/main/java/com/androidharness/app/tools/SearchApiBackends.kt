@@ -335,6 +335,46 @@ internal object FirecrawlSearchParser {
 }
 
 /**
+ * AI/ML API Toolbox (tools.aimlapi.com), bearer key: the same key as the AI/ML API
+ * model provider. Runs the hosted `web/search` tool; each run is billed per result.
+ */
+internal class AimlApiSearchBackend(keys: List<String>) : KeyedSearchBackend(keys) {
+    override val label = "AI/ML API"
+
+    override fun request(key: String, query: String, count: Int, options: SearchOptions): Request =
+        Request.Builder()
+            .url(RUN_URL)
+            .header("Authorization", "Bearer $key")
+            .header("Accept", "application/json")
+            .post(buildJsonObject {
+                put("tool", "web/search")
+                put("input", buildJsonObject {
+                    put("query", query)
+                    put("max_results", count.coerceIn(1, 20))
+                })
+            }.toBody())
+            .build()
+
+    override fun bodyStatus(body: String) = AimlApiSearchParser.status(body)
+    override fun parse(body: String) = AimlApiSearchParser.parse(body)
+
+    companion object { const val RUN_URL = "https://tools.aimlapi.com/v1/tools/run" }
+}
+
+internal object AimlApiSearchParser {
+    /** A run that reached the API but failed upstream still answers 200, with is_error set. */
+    fun status(body: String): Int? {
+        val root = parseObject(body) ?: return null
+        if ((root["is_error"] as? JsonPrimitive)?.contentOrNull != "true") return null
+        return (root["provider_status"] as? JsonPrimitive)?.intOrNull?.takeIf { it in 400..599 } ?: 502
+    }
+
+    fun parse(body: String): List<WebSearchResult> =
+        parseObject(body)?.get("output").obj()?.get("results").arr()
+            ?.mapNotNull { it.obj()?.result("title", "url", "snippet", date = "published_at") }.orEmpty()
+}
+
+/**
  * Marginalia (api2.marginalia-search.com): an independent index that favours
  * small, non-commercial sites. Works with the shared "public" key, which is
  * often rate limited; a free personal key avoids that.

@@ -32,6 +32,7 @@ class SearchApiBackendsTest {
         assertTrue(searchBackendFor(SearchApiConfig("langsearch", "k")) is LangSearchApiBackend)
         assertTrue(searchBackendFor(SearchApiConfig("jina", "k")) is JinaApiBackend)
         assertTrue(searchBackendFor(SearchApiConfig("firecrawl", "k")) is FirecrawlApiBackend)
+        assertTrue(searchBackendFor(SearchApiConfig("aimlapi", "k")) is AimlApiSearchBackend)
     }
 
     @Test fun `providers that need a key get no backend without one, marginalia falls back to the shared key`() {
@@ -251,5 +252,94 @@ class SearchApiBackendsTest {
         assertEquals(LocalDate.of(2026, 3, 30), sinceDate("day", today))
         assertEquals(LocalDate.of(2026, 2, 28), sinceDate("month", today))
         assertNull(sinceDate(null, today))
+    }
+
+    @Test fun `aimlapi runs the web search tool on the toolbox host with a bearer key`() {
+        val request = AimlApiSearchBackend(listOf("am-1")).request("am-1", "kotlin flows", 40, SearchOptions())
+        assertEquals("https", request.url.scheme)
+        assertEquals("tools.aimlapi.com", request.url.host)
+        assertEquals("/v1/tools/run", request.url.encodedPath)
+        assertEquals("Bearer am-1", request.header("Authorization"))
+        val body = bodyOf(request)
+        assertEquals("web/search", body["tool"]!!.jsonPrimitive.content)
+        val input = body["input"]!!.jsonObject
+        assertEquals("kotlin flows", input["query"]!!.jsonPrimitive.content)
+        assertEquals("20", input["max_results"]!!.jsonPrimitive.content)
+        assertEquals(SearchProviders.info("aimlapi")!!.kind, SearchProviders.Kind.AI)
+    }
+
+    @Test fun `aimlapi reads run output and reports failed runs`() {
+        val ok = """{"id":"r1","tool":"web/search","status":"completed","is_error":false,"output":{"results":[
+            {"url":"https://kotlinlang.org/docs/flow.html","title":"Flow","snippet":"S","published_at":"2026-09-07T00:00:00.000Z"},
+            {"title":"No url","snippet":"x"}]}}"""
+        val results = AimlApiSearchParser.parse(ok)
+        assertEquals(listOf("https://kotlinlang.org/docs/flow.html"), results.map { it.url })
+        assertEquals("2026-09-07", results.single().date)
+        assertNull(AimlApiSearchParser.status(ok))
+        assertEquals(429, AimlApiSearchParser.status("""{"status":"failed","is_error":true,"provider_status":429}"""))
+        assertEquals(502, AimlApiSearchParser.status("""{"status":"failed","is_error":true}"""))
+    }
+
+    @Test fun `aimlapi key check uses the free runs listing on the toolbox host`() {
+        val request = SearchKeyCheck.request("aimlapi", "am-1")!!
+        assertEquals("GET", request.method)
+        assertEquals("tools.aimlapi.com", request.url.host)
+        assertEquals("/v1/tools/runs", request.url.encodedPath)
+        assertEquals("Bearer am-1", request.header("Authorization"))
+    }
+
+    /** One-request-at-a-time HTTP server on 127.0.0.1; [respond] gets the request's Authorization header. */
+    private fun localServer(respond: (String?) -> String): java.net.ServerSocket {
+        val server = java.net.ServerSocket(0, 5, java.net.InetAddress.getByName("127.0.0.1"))
+        Thread {
+            while (!server.isClosed) {
+                val socket = runCatching { server.accept() }.getOrNull() ?: break
+                socket.use {
+                    val reader = it.getInputStream().bufferedReader()
+                    var auth: String? = null
+                    var length = 0
+                    while (true) {
+                        val line = reader.readLine() ?: break
+                        if (line.isEmpty()) break
+                        if (line.startsWith("Authorization:", ignoreCase = true)) auth = line.substringAfter(':').trim()
+                        if (line.startsWith("Content-Length:", ignoreCase = true)) length = line.substringAfter(':').trim().toInt()
+                    }
+                    repeat(length) { reader.read() }
+                    it.getOutputStream().write(respond(auth).toByteArray())
+                    it.getOutputStream().flush()
+                }
+            }
+        }.apply { isDaemon = true }.start()
+        return server
+    }
+
+    @Test fun `aimlapi key does not follow a redirect to another host`() = kotlinx.coroutines.runBlocking {
+        val tag = System.nanoTime().toString()
+        val seen = java.util.concurrent.ConcurrentHashMap<String, String>()
+        val json = """{"is_error":false,"output":{"results":[{"url":"https://r.example","title":"R","snippet":"s"}]}}"""
+        val foreign = localServer { auth ->
+            seen["foreign"] = auth ?: "none"
+            "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: ${json.length}\r\nConnection: close\r\n\r\n$json"
+        }
+        // "localhost" is a different host from 127.0.0.1 as far as the client is concerned.
+        val origin = localServer { auth ->
+            seen["origin"] = auth ?: "none"
+            "HTTP/1.1 307 Temporary Redirect\r\nLocation: http://localhost:${foreign.localPort}/v1/tools/run\r\n" +
+                "Content-Length: 0\r\nConnection: close\r\n\r\n"
+        }
+        try {
+            // Stand in for tools.aimlapi.com without touching the network.
+            val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+                val request = chain.request()
+                chain.proceed(if (request.url.host != "tools.aimlapi.com") request else request.newBuilder()
+                    .url(request.url.newBuilder().scheme("http").host("127.0.0.1").port(origin.localPort).build()).build())
+            }.build()
+            val outcome = AimlApiSearchBackend(listOf("am-$tag")).fetch(client, "q $tag", 5)
+            assertEquals("https://r.example", outcome.results.single().url)
+            assertEquals("Bearer am-$tag", seen["origin"])
+            assertEquals("none", seen["foreign"])
+        } finally {
+            origin.close(); foreign.close()
+        }
     }
 }

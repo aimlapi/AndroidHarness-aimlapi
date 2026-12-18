@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"AI යෙදුම් සඳහා නොමිලේ වෙබ් සෙවුම් API."</string>
     <string name="ws_desc_jina">"එක් ඇමතුමකින් සොයයි සහ පිටු කියවයි. සෑම නව යතුරකටම නොමිලේ ටෝකන් මිලියන 10."</string>
     <string name="ws_desc_firecrawl">"Firecrawl ස්ක්‍රැපින් වේදිකාවෙන් සෙවුම. නොමිලේ ආරම්භක ක්‍රෙඩිට්."</string>
+    <string name="ws_desc_aimlapi">"AI/ML API මෙවලම් පෙට්ටියෙන් වෙබ් සෙවුම, AI/ML API මාදිලිවල එම යතුරම සමඟ. එක් සෙවුමකට ගාස්තුවක්."</string>
 </resources>

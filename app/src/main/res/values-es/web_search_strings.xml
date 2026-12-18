@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"API de búsqueda web gratuita para apps de IA."</string>
     <string name="ws_desc_jina">"Busca y lee páginas en una sola llamada. 10 M de tokens gratis por clave nueva."</string>
     <string name="ws_desc_firecrawl">"Búsqueda de la plataforma de scraping Firecrawl. Crédito inicial gratis."</string>
+    <string name="ws_desc_aimlapi">"Búsqueda web de la caja de herramientas de AI/ML API, con la misma clave que los modelos de AI/ML API. De pago por búsqueda."</string>
 </resources>

@@ -84,6 +84,7 @@ private fun descriptionFor(id: String): Int = when (id) {
     "langsearch" -> R.string.ws_desc_langsearch
     "jina" -> R.string.ws_desc_jina
     "firecrawl" -> R.string.ws_desc_firecrawl
+    "aimlapi" -> R.string.ws_desc_aimlapi
     else -> R.string.ws_desc_keyless
 }
 

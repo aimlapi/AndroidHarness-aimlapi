@@ -53,4 +53,5 @@
     <string name="ws_desc_langsearch">"AI ऐप के लिए मुफ़्त वेब खोज API।"</string>
     <string name="ws_desc_jina">"एक कॉल में खोजता और पेज पढ़ता है। हर नई कुंजी के लिए 1 करोड़ मुफ़्त टोकन।"</string>
     <string name="ws_desc_firecrawl">"Firecrawl स्क्रेपिंग प्लेटफ़ॉर्म से खोज। मुफ़्त शुरुआती क्रेडिट।"</string>
+    <string name="ws_desc_aimlapi">"AI/ML API टूलबॉक्स से वेब खोज, AI/ML API मॉडल वाली ही कुंजी से। हर खोज का शुल्क।"</string>
 </resources>

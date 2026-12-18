@@ -30,6 +30,10 @@ object PluginMarketplaces {
             PluginOrigin("github", "anthropics/skills", subdirectory = "skills/skill-creator", name = "skill-creator"), "Anthropic", kind = "skill", category = "development", source = "Featured"),
         PluginListing("context7", "Up-to-date library documentation for any package, served over MCP.", "",
             PluginOrigin("mcp", """{"context7":{"type":"http","url":"https://mcp.context7.com/mcp"}}""", name = "context7"), "Upstash", kind = "mcp", category = "documentation", source = "Featured"),
+        PluginListing("aimlapi", "AI/ML API tools and models over MCP: web search, crawling, document parsing, social and SEO data, plus chat, image, video and speech models. " +
+            "Sign in with OAuth or an API key. Model search and account checks are free; chat, generation, embeddings and tool runs are billed to your AI/ML API account.", "",
+            PluginOrigin("mcp", """{"aimlapi":{"type":"http","url":"https://mcp.aimlapi.com/mcp"}}""", name = "aimlapi"), "AI/ML API", kind = "mcp", category = "research",
+            source = "Featured", homepage = "https://docs.aimlapi.com/quickstart/mcp"),
     )
 
     private fun JsonElement?.str(): String? = (this as? JsonPrimitive)?.takeIf { it.isString }?.content

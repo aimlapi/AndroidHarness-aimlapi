@@ -83,4 +83,18 @@ class PluginCatalogTest {
         assertEquals(1_000L, PluginDownloads.epochMillis("1970-01-01T00:00:01.000+00:00"))
         assertNull(PluginDownloads.epochMillis("soon"))
     }
+
+    @Test fun featuredAimlApiServerIsRemoteHttpWithNoStoredKey() {
+        val listing = PluginMarketplaces.featured.single { it.name == "aimlapi" }
+        assertEquals("mcp", listing.kind)
+        assertEquals("Featured", listing.source)
+        val server = kotlinx.serialization.json.Json.parseToJsonElement(listing.origin.target)
+            as kotlinx.serialization.json.JsonObject
+        val entry = server.getValue("aimlapi") as kotlinx.serialization.json.JsonObject
+        assertEquals(setOf("type", "url"), entry.keys)
+        assertEquals("\"https://mcp.aimlapi.com/mcp\"", entry.getValue("url").toString())
+        assertEquals(CatalogSetup.NONE_NEEDED, PluginCatalog.setup(listing))
+        assertEquals("mcp:aimlapi", PluginCatalog.identity(listing.origin))
+        assertTrue(listing.description.contains("free") && listing.description.contains("billed"))
+    }
 }

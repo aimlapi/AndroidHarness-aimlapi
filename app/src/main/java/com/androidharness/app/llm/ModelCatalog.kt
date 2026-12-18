@@ -156,6 +156,13 @@ object ModelCatalog {
                     val obj = el as? JsonObject ?: return@mapNotNull null
                     val id = (obj["id"] as? JsonPrimitive)?.takeIf { it.isString }
                         ?.contentOrNull?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                    // Gateways such as AI/ML API list one row per endpoint ("openai/chat-completions",
+                    // "openai/image-generations", ...); only chat rows can be called here. Plain
+                    // types without a slash ("model", "chat") are left alone.
+                    val endpoint = (obj["type"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+                    if (type == ProviderType.OPENAI_COMPAT && endpoint != null && '/' in endpoint &&
+                        endpoint != "openai/chat-completions"
+                    ) return@mapNotNull null
                     val effort = obj["effort"] as? JsonObject
                     val reasoningObj = obj["reasoning"] as? JsonObject
                     val efforts = reportedEfforts(effort?.get("supported_levels")

@@ -25,6 +25,17 @@ class ProviderBrandsTest {
         assertNotNull("A new brand needs its badge", a2agent.badge)
     }
 
+    @Test fun aimlApiFollowsOpenRouterAsAPlainOpenAiCompatibleBrand() {
+        val labels = brands.map { it.label }
+        assertEquals(labels.indexOf("OpenRouter") + 1, labels.indexOf("AI/ML API"))
+        val aimlapi = brands.single { it.label == "AI/ML API" }
+        assertEquals(ProviderType.OPENAI_COMPAT, aimlapi.type)
+        assertEquals("https://api.aimlapi.com/v1", aimlapi.baseUrl)
+        assertTrue(aimlapi.needsKey)
+        assertEquals("openai/gpt-5.4-mini", aimlapi.suggestedModel)
+        assertEquals(false, aimlapi.pinned)
+    }
+
     @Test fun openAiCompatibleBrandsStoreACompleteV1BaseUrl() {
         brands.filter { it.type == ProviderType.OPENAI_COMPAT }.forEach {
             assertTrue("${it.label} must end at /v1", it.baseUrl.trimEnd('/').endsWith("/v1"))

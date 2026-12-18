@@ -166,4 +166,23 @@ class ModelCatalogTest {
         assertEquals(ModelReasoning.UNSUPPORTED, ModelReasoning.of(entries.getValue("gemini-2.5-no-thinking"), ProviderType.GEMINI))
         assertNull(entries.getValue("unknown").reasoning)
     }
+
+    @Test fun gatewayCatalogKeepsOnlyChatCompletionRows() {
+        // Shape of api.aimlapi.com/v1/models: one row per endpoint type, ids repeat across types.
+        val models = ModelCatalog.parseCatalog(ProviderType.OPENAI_COMPAT, """{"data":[
+            {"id":"openai/gpt-5.4-mini","type":"openai/chat-completions"},
+            {"id":"openai/gpt-5.4-mini","type":"anthropic/messages"},
+            {"id":"openai/gpt-5.4-mini","type":"openai/responses/submit"},
+            {"id":"flux/schnell","type":"openai/image-generations"},
+            {"id":"kling/video","type":"internal/video-generations/submit"}
+        ]}""")
+        assertEquals(listOf("openai/gpt-5.4-mini"), models.map { it.id })
+        // Plain types from other providers are not endpoint names and stay listed.
+        val plain = ModelCatalog.parseCatalog(ProviderType.OPENAI_COMPAT, """{"data":[
+            {"id":"gpt-4o","object":"model"},
+            {"id":"meta-llama/Llama-3-70b","type":"chat"},
+            {"id":"m-1","type":"model"}
+        ]}""")
+        assertEquals(setOf("gpt-4o", "meta-llama/Llama-3-70b", "m-1"), plain.map { it.id }.toSet())
+    }
 }

@@ -99,6 +99,9 @@ internal val ProviderBrands: List<ProviderBrand?> = listOf(
     ProviderBrand("A2Agent", ProviderType.OPENAI_COMPAT, "https://api.a2agent.me/v1", true,
         badge = R.string.settings_provider_badge_new, pinned = true),
     ProviderBrand("OpenRouter", ProviderType.OPENAI_COMPAT, "https://openrouter.ai/api/v1", true),
+    // One key for many vendors' chat models. Its /models lists every endpoint
+    // type, so the catalog parser keeps only the chat-completions rows.
+    ProviderBrand("AI/ML API", ProviderType.OPENAI_COMPAT, "https://api.aimlapi.com/v1", true, "openai/gpt-5.4-mini"),
     ProviderBrand("Anthropic", ProviderType.ANTHROPIC, "https://api.anthropic.com", true, "claude-sonnet-4-5"),
     ProviderBrand("Gemini", ProviderType.GEMINI, "https://generativelanguage.googleapis.com/v1beta", true, "gemini-2.5-flash"),
     ProviderBrand("OpenAI", ProviderType.OPENAI_COMPAT, "https://api.openai.com/v1", true),
